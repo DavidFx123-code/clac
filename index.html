@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Calculator with Countdown, Date & Greeting</title>
+  <style>
+    /* ===== Base Layout ===== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: wheat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      flex-direction: column;
+    }
+
+    #background1 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    #back2 {
+      background-color: rgb(235, 176, 58);
+      border-radius: 10px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    #back1 {
+      width: 100%;
+      background-color: rgb(235, 176, 58);
+      border-radius: 10px;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    /* ===== Calculator Buttons ===== */
+    #tick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .key {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 8px;
+      outline: none;
+      border: none;
+      background-color: white;
+      color: black;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .key:hover {
+      background-color: #f2f2f2;
+      transform: scale(1.05);
+    }
+
+    /* ===== Display Input ===== */
+    #week {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      font-size: 1.3rem;
+      border-radius: 7px;
+      border: none;
+      box-sizing: border-box;
+      text-align: right;
+      background-color: #fff;
+    }
+
+    /* ===== Floating Elements ===== */
+    #greeting,
+    #countdown,
+    #dateDisplay {
+      position: fixed;
+      background-color: rgb(235, 176, 58);
+      color: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      z-index: 2000;
+      padding: 10px 20px;
+      font-weight: bold;
+      word-wrap: break-word;
+      max-width: 90%;
+    }
+
+    #greeting {
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.4rem;
+      transition: opacity 2s ease-out;
+    }
+
+    #countdown {
+      top: 80px;
+      left: 10px;
+      font-size: 1rem;
+    }
+
+    #dateDisplay {
+      top: 80px;
+      right: 10px;
+      font-size: 1rem;
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 768px) {
+      #back2 {
+        max-width: 90%;
+        padding: 1.5rem;
+      }
+
+      #greeting {
+        font-size: 1.1rem;
+        padding: 8px 14px;
+      }
+
+      #countdown, #dateDisplay {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+      }
+
+      #tick {
+        gap: 8px;
+      }
+
+      .key {
+        padding: 0.8rem;
+        font-size: 1rem;
+      }
+
+      #week {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding-top: 140px;
+      }
+
+      #greeting {
+        top: 5px;
+        font-size: 1rem;
+        padding: 6px 10px;
+      }
+
+      #countdown {
+        top: auto;
+        bottom: 55px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+      }
+
+      #dateDisplay {
+        top: auto;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+      }
+
+      #week {
+        font-size: 0.9rem;
+      }
+
+      .key {
+        padding: 0.7rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 340px) {
+      #greeting, #countdown, #dateDisplay {
+        font-size: 0.85rem;
+        padding: 5px 8px;
+      }
+      .key {
+        font-size: 0.8rem;
+        padding: 0.6rem;
+      }
+      #week {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="greeting">Loading greeting...</div>
+  <div id="countdown">Loading timer...</div>
+  <div id="dateDisplay">Loading date...</div>
+
+  <div id="background1">
+    <div id="back2">
+      <input type="text" name="comply" disabled id="week" />
+      <div id="back1">
+        <form id="tick">
+          <input type="button" value="AC" onclick="clearDisplay()" class="key" />
+          <input type="button" value="DE" onclick="deleteLast()" class="key" />
+          <input type="button" value="." onclick="appendValue('.')" class="key" />
+          <input type="button" value="/" onclick="appendValue('/')" class="key" />
+
+          <input type="button" value="7" onclick="appendValue('7')" class="key" />
+          <input type="button" value="8" onclick="appendValue('8')" class="key" />
+          <input type="button" value="9" onclick="appendValue('9')" class="key" />
+          <input type="button" value="*" onclick="appendValue('*')" class="key" />
+
+          <input type="button" value="4" onclick="appendValue('4')" class="key" />
+          <input type="button" value="5" onclick="appendValue('5')" class="key" />
+          <input type="button" value="6" onclick="appendValue('6')" class="key" />
+          <input type="button" value="-" onclick="appendValue('-')" class="key" />
+
+          <input type="button" value="1" onclick="appendValue('1')" class="key" />
+          <input type="button" value="2" onclick="appendValue('2')" class="key" />
+          <input type="button" value="3" onclick="appendValue('3')" class="key" />
+          <input type="button" value="+" onclick="appendValue('+')" class="key" />
+
+          <input type="button" value="00" onclick="appendValue('00')" class="key" />
+          <input type="button" value="0" onclick="appendValue('0')" class="key" />
+          <input type="button" value="=" onclick="calculate()" class="key" />
+          <input type="button" value="%" onclick="appendValue('%')" class="key" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === Calculator Logic ===
+    const display = document.getElementById("week");
+    function appendValue(value) { display.value += value; }
+    function clearDisplay() { display.value = ""; }
+    function deleteLast() { display.value = display.value.slice(0, -1); }
+    function calculate() {
+      try { display.value = eval(display.value); }
+      catch { display.value = "Error"; }
+    }
+
+    // === Countdown Logic ===
+    const countdown = document.getElementById("countdown");
+    const targetTime = new Date().getTime() + 60 * 60 * 1000;
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetTime - now;
+      if (distance < 0) {
+        countdown.textContent = "Time's up!";
+        clearInterval(timerInterval);
+        return;
+      }
+      const hours = Math.floor(distance / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      countdown.textContent =
+        `Time Left: ${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+    const timerInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // === Date Display ===
+    const dateDisplay = document.getElementById("dateDisplay");
+    function updateDate() {
+      const now = new Date();
+      const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+      dateDisplay.textContent = now.toLocaleDateString("en-US", options);
+    }
+    updateDate();
+
+    // === Greeting Logic ===
+    const greeting = document.getElementById("greeting");
+    function setGreeting() {
+      const hour = new Date().getHours();
+      let message = hour < 12 ? "Good Morning!" : hour < 18 ? "Good Afternoon!" : "Good Evening!";
+      greeting.textContent = message;
+      setTimeout(() => { greeting.style.opacity = "0"; }, 12000);
+      setTimeout(() => { greeting.remove(); }, 14000);
+    }
+    setGreeting();
+  </script>
+</body>
+</html>
